@@ -1,0 +1,20 @@
+part of 'routes.dart';
+
+Route<dynamic> _onGenerateRoute(RouteSettings settings) {
+  return switch (settings.name) {
+    AppRoutes.welcomeScreen => MaterialPageRoute(
+      builder: (context) => const WelcomeScreen(),
+    ),
+    AppRoutes.createEmail => MaterialPageRoute(
+      builder: (context) => const CreateEmailScreen(),
+    ),
+    AppRoutes.createPassword => MaterialPageRoute(
+      builder: (context) => const CreatePassScreen(),
+    ),
+    AppRoutes.createName => MaterialPageRoute(
+      builder: (context) => const CreateNameScreen(),
+    ),
+
+    _ => MaterialPageRoute(builder: (context) => WelcomeScreen()),
+  };
+}
