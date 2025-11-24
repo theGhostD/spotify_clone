@@ -40,22 +40,10 @@ class _ArtistScreenState extends State<ArtistScreen> {
               }
 
               if (snapshot.hasData) {
-                print(snapshot.data!['albums']);
-                print(snapshot.data!['albums']['items'].length);
-
-
-                final artistList = snapshot.data!['albums']['items']?.map<ArtistModel>((
-                  artistData,
-                ) {
-                  Map artistName = artistData['artists'][0];
-                  String artistImageUrl = artistData['images'][0]?['url'];
-                  return ArtistModel(
-                    artistName: artistName['name'],
-                    artistImageUrl: artistImageUrl,
-                    artistId: artistName['id'],
-                  );
-                }).toList();
-                return ArtistList(artistList: artistList);
+                return ArtistList(
+                  artistList: _viewModel.artistList(snapshot.data!),
+                  toggleArtistStatus: _viewModel.toggleArtistStatus,
+                );
               }
               return Expanded(
                 child: Center(child: CircularProgressIndicator()),
