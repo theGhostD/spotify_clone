@@ -1,3 +1,6 @@
+import 'dart:async';
+
+// import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:spotify_clone/config/constants/constants.dart'
@@ -7,8 +10,11 @@ import 'package:spotify_clone/config/themes/themes.dart' show AppTextStyles;
 import 'package:spotify_clone/modules/common/presentation/models/models.dart';
 import 'package:spotify_clone/modules/common/presentation/widgets/widgets.dart';
 import 'package:spotify_clone/services/auth/auth_services.dart';
-
-part 'welcome_screen_view_model.dart';
+import 'package:spotify_clone/services/loading/loading_service.dart';
+import 'package:spotify_clone/services/spotify_api.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:app_links/app_links.dart';   
+part '../viewModels/spotify_login_view_model.dart';
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
@@ -18,7 +24,14 @@ class WelcomeScreen extends StatefulWidget {
 }
 
 class _WelcomeScreenState extends State<WelcomeScreen> {
-  // late final _viewModel = _WelcomeViewModel(context);
+
+  late final _SpotifyLoginViewModel _spotifyViewModel;
+  @override
+  void initState() {
+    super.initState();
+    _spotifyViewModel = _SpotifyLoginViewModel(context); 
+      _spotifyViewModel.initSpotifyCallbackListener(); 
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -65,32 +78,15 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   SizedBox(height: 22),
 
                   MyButton(
-                    label: AppString.action.signUp,
+                    label: AppString.action.loginWithSpotify,
                     iscolored: true,
-                    onPressed: () =>
-                        Navigator.of(context).pushNamed(AppRoutes.createName),
+                       onPressed: _spotifyViewModel.loginWithSpotify,
                   ),
                   SizedBox(height: 12),
                   MyButton(
                     label: AppString.action.contiueWithGoogle,
                     iscolored: false,
-                    onPressed: () async {
-                      final credential = await AuthServices.signIn();
-
-                      if (credential != null && context.mounted) {
-                      
-                        Navigator.of(context).pushNamed(AppRoutes.createName);
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Login Successful')),
-                        );
-                      } else {
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Login Failed')),
-                          );
-                        }
-                      }
-                    },
+                    onPressed: _spotifyViewModel.loginWithGoogle,
                     assetName: AppAssets.svg.googleIcons,
                   ),
 
@@ -98,10 +94,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   MyButton(
                     label: AppString.action.contiueWithFacebook,
                     iscolored: false,
-                    onPressed: () {},
+                    onPressed: () {
+                      SpotifyApi.logout();
+                    },
                     assetName: AppAssets.svg.facebook,
                   ),
+                 
                   SizedBox(height: 12),
+                  
                   MyButton(
                     label: AppString.action.contiueWithApple,
                     iscolored: false,

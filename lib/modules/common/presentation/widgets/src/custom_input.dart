@@ -38,7 +38,9 @@ class CustomInput extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(left: 2),
-          child: Text(_title, style: AppTextStyles.text.lgBold),
+          child: Text(_title, style: AppTextStyles.text.lgBold.copyWith(
+            fontSize: 18
+          )),
         ),
         ClipRRect(
           borderRadius: BorderRadiusGeometry.circular(8),

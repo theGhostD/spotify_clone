@@ -9,6 +9,8 @@ final class _UiString {
    String get providers => 'Share my registration data with Spotify’s content providers for marketing purposes.';
    String get millions => 'Millions of Songs.';
    String get free => 'Free on Spotify.';
+   String get chooseArtist => 'Choose 3 or more artists you like.';
+
 
 
 

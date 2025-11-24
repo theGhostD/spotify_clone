@@ -23,7 +23,7 @@ class MyButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: BoxConstraints(
-        minHeight: isSmallBtn != null ? 42 : 49,
+        minHeight: isSmallBtn != null ? 42 : 52,
         minWidth: isSmallBtn != null ? 82 : double.infinity,
       ),
 
@@ -39,7 +39,7 @@ class MyButton extends StatelessWidget {
           shape: !iscolored && isSmallBtn == null
               ? RoundedRectangleBorder(
                   borderRadius: BorderRadiusGeometry.circular(9999),
-                  side: BorderSide(color: AppColors.textSecondary, width: 1),
+                  side: BorderSide(color: AppColors.textSecondary.withValues(alpha: 0.4), width: 0.5),
                 )
               : null,
         ),
@@ -55,8 +55,8 @@ class MyButton extends StatelessWidget {
             if (!iscolored && assetName != null && isSmallBtn == null)
               SvgPicture.asset(
                 assetName!,
-                width: 18,
-                height: 18,
+                width: 24,
+                height: 24,
                 fit: BoxFit.cover,
               ),
 
@@ -64,6 +64,7 @@ class MyButton extends StatelessWidget {
               label,
               style: AppTextStyles.text.mediumBold.copyWith(
                 color: !iscolored && isSmallBtn == null ? AppColors.textSecondary :  AppColors.textTertiary,
+                // fontSize: 14
               ),
             ),
             SizedBox(),

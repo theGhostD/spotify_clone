@@ -1,36 +1,30 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthServices {
-  // final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
-  static final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
+  static final GoogleSignIn _googleSignIn = GoogleSignIn(scopes: ['email']);
+  static final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
 
-  static Future<void> initialize() async {
-    await _googleSignIn.initialize(
-      clientId:
-          '956435868620-r4dds8mrljb43b7s0o9b23ueabhgeduk.apps.googleusercontent.com',
-      serverClientId:
-          '956435868620-3ncqumt45f85fra0duosoepbm5pf3jsa.apps.googleusercontent.com',
-    );
-  }
 
-  static Future<GoogleSignInAccount?> signIn() async {
-    if (!_googleSignIn.supportsAuthenticate()) {
-      return null;
-    }
-
+  static Future<bool?> signInWithGoogle() async {
     try {
-      final GoogleSignInAccount auth = await _googleSignIn.authenticate();
-      print(auth);
-      return auth;
-    } on FirebaseAuthException catch (e) {
-      print('Firebase Auth error: ${e.code} - ${e.message}');
+      // interactive sign in. process
+      final GoogleSignInAccount? gUser = await _googleSignIn.signIn();
+      if (gUser == null) return null;
 
-      return null;
+      // obtain auth details from the request
+      final GoogleSignInAuthentication gAuth = await gUser.authentication;
+
+      // create new credential for user
+      final credential = GoogleAuthProvider.credential(
+        idToken: gAuth.idToken,
+        accessToken: gAuth.accessToken,
+      );
+
+      await _firebaseAuth.signInWithCredential(credential);
+      return true;
     } catch (e) {
-      print('Google Sign-In error: $e');
-      return null;
+      return false;
     }
   }
 }
