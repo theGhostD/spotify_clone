@@ -1,12 +1,18 @@
 part of '../views/artist_screen.dart';
 
 class ArtistViewModel extends ViewModel {
-  ArtistViewModel(super.context);
+  final ValueNotifier<String> searchQuery = ValueNotifier<String>('');
+  ArtistViewModel(super.context) {
+    searchController.addListener(() {
+      searchQuery.value = searchController.text;
+    });
+  }
 
   late final Future<Map<String, dynamic>?> data = SpotifyClientApi.get(
     '/browse/new-releases',
     params: {'limit': '50'},
   );
+  final searchController = TextEditingController();
 
   List<ArtistModel> artistList(Map<String, dynamic>? data) {
     final artistList = data!['albums']['items']?.map<ArtistModel>((artistData) {
@@ -47,5 +53,12 @@ class ArtistViewModel extends ViewModel {
         }
       }
     }
+  }
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    searchQuery.dispose();
+    super.dispose();
   }
 }

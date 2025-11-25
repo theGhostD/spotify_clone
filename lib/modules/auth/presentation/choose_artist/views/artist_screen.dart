@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:spotify_clone/config/constants/constants.dart' show AppString;
 import 'package:spotify_clone/config/themes/src/text_styles/app_text_styles.dart';
 import 'package:spotify_clone/modules/common/presentation/models/models.dart';
+import 'package:spotify_clone/modules/common/presentation/widgets/src/search_input.dart';
 import 'package:spotify_clone/modules/common/presentation/widgets/widgets.dart';
 import 'package:spotify_clone/services/spotify_services/spotify_client_api.dart';
 
@@ -28,9 +29,10 @@ class _ArtistScreenState extends State<ArtistScreen> {
       ),
 
       body: Column(
+        spacing: 20,
         children: [
           // search bar
-
+          SearchInput(controller: _viewModel.searchController),
           // future builder
           FutureBuilder(
             future: _viewModel.data,
@@ -40,10 +42,17 @@ class _ArtistScreenState extends State<ArtistScreen> {
               }
 
               if (snapshot.hasData) {
-                return ArtistList(
-                  artistList: _viewModel.artistList(snapshot.data!),
-                  toggleArtistStatus: _viewModel.toggleArtistStatus,
-                );
+                // final rawArtists = _viewModel.artistList(snapshot.data!);
+                return (ValueListenableBuilder(
+                  valueListenable: _viewModel.searchQuery,
+                  builder: (context, query, _) {
+                    print(query);
+                    return ArtistList(
+                      artistList: _viewModel.artistList(snapshot.data!),
+                      toggleArtistStatus: _viewModel.toggleArtistStatus,
+                    );
+                  },
+                ));
               }
               return Expanded(
                 child: Center(child: CircularProgressIndicator()),
