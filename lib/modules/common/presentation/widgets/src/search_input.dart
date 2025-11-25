@@ -10,11 +10,17 @@ class SearchInput extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextField(
       controller: controller,
+      onSubmitted: (value) {
+        print(value);
+      },
       decoration: InputDecoration(
         border: InputBorder.none,
         filled: true,
         prefixIcon: Icon(Icons.search, color: AppColors.borderPrimary,),
+        
+        
         contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 0),
+        
        
       
       ),

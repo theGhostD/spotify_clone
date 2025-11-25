@@ -46,7 +46,7 @@ class _ArtistScreenState extends State<ArtistScreen> {
                 return (ValueListenableBuilder(
                   valueListenable: _viewModel.searchQuery,
                   builder: (context, query, _) {
-                    print(query);
+                    print('query :  $query');
                     return ArtistList(
                       artistList: _viewModel.artistList(snapshot.data!),
                       toggleArtistStatus: _viewModel.toggleArtistStatus,

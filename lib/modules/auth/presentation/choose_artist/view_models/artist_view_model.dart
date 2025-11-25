@@ -12,6 +12,11 @@ class ArtistViewModel extends ViewModel {
     '/browse/new-releases',
     params: {'limit': '50'},
   );
+
+    late final Future<Map<String, dynamic>?> searchData = SpotifyClientApi.get(
+    '/search',
+    params: {'limit': '50'},
+  );
   final searchController = TextEditingController();
 
   List<ArtistModel> artistList(Map<String, dynamic>? data) {
@@ -62,3 +67,5 @@ class ArtistViewModel extends ViewModel {
     super.dispose();
   }
 }
+
+
