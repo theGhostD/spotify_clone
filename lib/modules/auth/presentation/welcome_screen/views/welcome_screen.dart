@@ -105,7 +105,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   MyButton(
                     label: AppString.action.contiueWithApple,
                     iscolored: false,
-                    onPressed: () {},
+                    onPressed: () {
+                     Navigator.of(context).pushNamed(AppRoutes.createPassword);
+                    },
                     assetName: AppAssets.svg.appleIcon,
                   ),
                 ],

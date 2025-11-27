@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:spotify_clone/config/constants/constants.dart' show AppString;
 import 'package:spotify_clone/config/themes/src/text_styles/app_text_styles.dart';
@@ -19,6 +21,12 @@ class _ArtistScreenState extends State<ArtistScreen> {
   late final _viewModel = ArtistViewModel(context);
 
   @override
+  void initState() {
+    super.initState();
+    _viewModel.initialize();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return PaddedScaffold(
       appBar: AppBar(
@@ -34,28 +42,21 @@ class _ArtistScreenState extends State<ArtistScreen> {
           // search bar
           SearchInput(controller: _viewModel.searchController),
           // future builder
-          FutureBuilder(
-            future: _viewModel.data,
-            builder: (BuildContext ctx, snapshot) {
-              if (snapshot.hasError) {
-                return Center(child: Text(snapshot.error.toString()));
+          ValueListenableBuilder(
+            valueListenable: _viewModel.isSearchloading,
+            builder: (context, isSearch, _) {
+              if (isSearch) {
+                return const Center(child: CircularProgressIndicator());
               }
 
-              if (snapshot.hasData) {
-                // final rawArtists = _viewModel.artistList(snapshot.data!);
-                return (ValueListenableBuilder(
-                  valueListenable: _viewModel.searchQuery,
-                  builder: (context, query, _) {
-                    print('query :  $query');
-                    return ArtistList(
-                      artistList: _viewModel.artistList(snapshot.data!),
-                      toggleArtistStatus: _viewModel.toggleArtistStatus,
-                    );
-                  },
-                ));
-              }
-              return Expanded(
-                child: Center(child: CircularProgressIndicator()),
+              return ValueListenableBuilder(
+                valueListenable: _viewModel.artistList,
+                builder: (context, artistList, _) {
+                  return ArtistList(
+                    artistList: artistList,
+                    toggleArtistStatus: _viewModel.toggleArtistStatus,
+                  );
+                },
               );
             },
           ),
