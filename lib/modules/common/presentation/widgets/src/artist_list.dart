@@ -33,9 +33,7 @@ class _ArtistListState extends State<ArtistList> {
           return ArtistCard(
             currentArtist: widget.artistList[index],
             onTap: () {
-              setState(() {
-                widget.toggleArtistStatus(widget.artistList, index);
-              });
+               widget.toggleArtistStatus(widget.artistList, index);
             },
           );
         },

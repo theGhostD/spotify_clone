@@ -12,7 +12,7 @@ class SpotifyApi {
       "https://accounts.spotify.com/authorize?client_id=$clientId"
       "&response_type=code"
       "&redirect_uri=$redirectUri"
-      "&scope=user-read-private user-read-email streaming user-read-playback-state user-modify-playback-state"
+      "&scope=user-read-private user-read-email streaming user-read-playback-state user-modify-playback-state user-read-recently-played"
       "&show_dialog=false";
 
   // Returns true if we have a valid token

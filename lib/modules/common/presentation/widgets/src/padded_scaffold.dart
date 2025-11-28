@@ -5,14 +5,18 @@ class PaddedScaffold extends StatelessWidget {
     PreferredSizeWidget? appBar,
     Widget? body,
     Widget? bottomNavigationBar,
+    Widget? floatingActionButton,
     super.key,
   }) : _appBar = appBar,
        _body = body,
-       _bottomNavigationBar = bottomNavigationBar;
+       _bottomNavigationBar = bottomNavigationBar,
+       _floatingActionButton = floatingActionButton;
 
   final PreferredSizeWidget? _appBar;
   final Widget? _body;
   final Widget? _bottomNavigationBar;
+
+  final Widget? _floatingActionButton;
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +27,8 @@ class PaddedScaffold extends StatelessWidget {
         child: _body,
       ),
       bottomNavigationBar: _bottomNavigationBar,
+      floatingActionButton: _floatingActionButton,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 }

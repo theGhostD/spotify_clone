@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:spotify_clone/config/constants/constants.dart' show AppString;
+import 'package:spotify_clone/config/routes/routes.dart';
 import 'package:spotify_clone/config/themes/src/text_styles/app_text_styles.dart';
 import 'package:spotify_clone/modules/common/presentation/models/models.dart';
 import 'package:spotify_clone/modules/common/presentation/widgets/src/search_input.dart';
@@ -9,6 +10,7 @@ import 'package:spotify_clone/modules/common/presentation/widgets/widgets.dart';
 import 'package:spotify_clone/services/spotify_services/spotify_client_api.dart';
 
 part '../view_models/artist_view_model.dart';
+
 
 class ArtistScreen extends StatefulWidget {
   const ArtistScreen({super.key});
@@ -26,8 +28,15 @@ class _ArtistScreenState extends State<ArtistScreen> {
     _viewModel.initialize();
   }
 
+  void onToggleArtistcard (List<ArtistModel> artistList, int index){
+    setState(() {
+      _viewModel.toggleArtistStatus(artistList,index);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+
     return PaddedScaffold(
       appBar: AppBar(
         title: Text(
@@ -54,7 +63,7 @@ class _ArtistScreenState extends State<ArtistScreen> {
                 builder: (context, artistList, _) {
                   return ArtistList(
                     artistList: artistList,
-                    toggleArtistStatus: _viewModel.toggleArtistStatus,
+                    toggleArtistStatus: onToggleArtistcard,
                   );
                 },
               );
@@ -62,6 +71,14 @@ class _ArtistScreenState extends State<ArtistScreen> {
           ),
         ],
       ),
+      floatingActionButton: _viewModel.isBtnVisible
+          ? MyButton(
+              label: AppString.action.next,
+              iscolored: false,
+              onPressed: () => Navigator.of(context).pushNamed(AppRoutes.home),
+              isSmallBtn: true,
+            )
+          : null,
     );
   }
 }

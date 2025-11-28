@@ -17,6 +17,9 @@ Route<dynamic> _onGenerateRoute(RouteSettings settings) {
         AppRoutes.artist => MaterialPageRoute(
       builder: (context) => const ArtistScreen(),
     ),
+     AppRoutes.home => MaterialPageRoute(
+      builder: (context) => const HomeIndex(),
+    ),
 
     _ => MaterialPageRoute(builder: (context) => WelcomeScreen()),
   };

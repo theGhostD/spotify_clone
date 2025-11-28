@@ -23,8 +23,8 @@ class MyButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: BoxConstraints(
-        minHeight: isSmallBtn != null ? 42 : 52,
-        minWidth: isSmallBtn != null ? 82 : double.infinity,
+        minHeight:  52,
+        minWidth: isSmallBtn != null ? 182 : double.infinity,
       ),
 
       child: ElevatedButton(

@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       theme: AppTheme.primary,
       debugShowCheckedModeBanner: false,
-      initialRoute: AppRoutes.welcomeScreen,
+      initialRoute: AppRoutes.home,
       onGenerateRoute: AppRoutes.onGenerateRoute,
     );
   }

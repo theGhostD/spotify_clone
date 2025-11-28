@@ -10,11 +10,6 @@ class ArtistViewModel extends ViewModel {
   @override
   void initialize() {
     _loadDefaultArtists();
-    // searchQuery.addListener(() {
-    //   final query = searchQuery.value.trim();
-    //   fetchArtistResult(query);
-    // });
-
     searchController.addListener(() {
       final query = searchController.text.trim();
       fetchArtistResult(query);
@@ -24,6 +19,7 @@ class ArtistViewModel extends ViewModel {
 
   final searchController = TextEditingController();
   Timer? _debounceTimer;
+  bool isBtnVisible = false;
 
   Future<void> fetchArtistResult(String query) async {
     isSearchloading.value = query.isNotEmpty;
@@ -69,6 +65,8 @@ class ArtistViewModel extends ViewModel {
     }
   }
 
+// get user profile 
+
   // load default artist
   Future<void> _loadDefaultArtists() async {
     isSearchloading.value = true;
@@ -107,8 +105,9 @@ class ArtistViewModel extends ViewModel {
     var numberOfselected = artistList
         .where((toElement) => toElement.isSelected)
         .length;
-    print(numberOfselected);
+
     if (numberOfselected == 3) {
+      isBtnVisible = true;
       for (int i = 0; i < artistList.length; i++) {
         final artist = artistList[i];
         if (!artist.isSelected) {
@@ -118,6 +117,7 @@ class ArtistViewModel extends ViewModel {
       }
     }
     if (numberOfselected < 3) {
+      isBtnVisible = false;
       for (int i = 0; i < artistList.length; i++) {
         final artist = artistList[i];
         if (!artist.isSelected) {
